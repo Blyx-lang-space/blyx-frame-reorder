@@ -1,10 +1,12 @@
 # Frame Reorder
 
-![Package logo](vendor/frame_reorder/assets/logo.png)
+![White-crested laughingthrush](vendor/frame_reorder/assets/logo.png)
 
 Deliver frames on the expected sequence number and signal missing ranges to the decoder.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: White-crested laughingthrush.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo frame_reorder@0.1.1
+nest demo frame_reorder@0.1.2
 blyxc native-run frame_reorder-demo/main.blyx
 ```
 
-Install with `nest add frame_reorder@0.1.1` and import `vendor::frame_reorder::frame_reorder`.
+Install with `nest add frame_reorder@0.1.2` and import `vendor::frame_reorder::frame_reorder`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
