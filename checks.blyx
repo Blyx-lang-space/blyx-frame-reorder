@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::frame_reorder::frame_reorder;
+
+fn main() {
+    let mut state = frame_reorder_start();
+    state = frame_reorder_step(state, "first", 3.0);
+    println!(frame_reorder_command(state));
+    state = frame_reorder_step(state, "frame", 3.0);
+    println!(frame_reorder_command(state));
+    state = frame_reorder_step(state, "frame", 6.0);
+    println!(frame_reorder_command(state));
+    state = frame_reorder_step(state, "recovered", 4.0);
+    println!(frame_reorder_command(state));
+    state = frame_reorder_step(state, "frame", 4.0);
+    println!(frame_reorder_command(state));
+    println!(len(frame_reorder_step([], "bad", 0.0)));
+    println!(frame_reorder_command(frame_reorder_step(frame_reorder_start(), "unrecognized", 0.0)));
+    println!(len(frame_reorder_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "first");
+    events = args_push(events, "frame");
+    events = args_push(events, "frame");
+    events = args_push(events, "recovered");
+    events = args_push(events, "frame");
+    println!(frame_reorder_command(frame_reorder_replay(events, [3, 3, 6, 4, 4])));
+    let branch_0 = frame_reorder_step([0, 0, 0], "first", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && frame_reorder_command(branch_0) == "set_expected");
+    let branch_1 = frame_reorder_step([1, 0, 0], "frame", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && frame_reorder_command(branch_1) == "display_frame");
+    let branch_2 = frame_reorder_step([1, 1, 0], "frame", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && frame_reorder_command(branch_2) == "discard_old");
+    let branch_3 = frame_reorder_step([1, 0, 0], "frame", 1.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && frame_reorder_command(branch_3) == "request_missing");
+    let branch_4 = frame_reorder_step([2, 0, 0], "recovered", 0.0);
+    println!(at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && frame_reorder_command(branch_4) == "display_frame");
+    let branch_5 = frame_reorder_step([2, 0, 0], "jump", 1.0);
+    println!(at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && frame_reorder_command(branch_5) == "seek_keyframe");
+}

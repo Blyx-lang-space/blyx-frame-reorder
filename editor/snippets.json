@@ -1,0 +1,27 @@
+{
+  "frame_reorder_start": {
+    "prefix": "frame_reorder_start",
+    "body": "frame_reorder_start()",
+    "description": "Frame Reorder \u00b7 Deliver frames on the expected sequence number and signal missing ranges to the decoder."
+  },
+  "frame_reorder_step": {
+    "prefix": "frame_reorder_step",
+    "body": "frame_reorder_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Frame Reorder \u00b7 Deliver frames on the expected sequence number and signal missing ranges to the decoder."
+  },
+  "frame_reorder_command": {
+    "prefix": "frame_reorder_command",
+    "body": "frame_reorder_command(${1:snapshot})",
+    "description": "Frame Reorder \u00b7 Deliver frames on the expected sequence number and signal missing ranges to the decoder."
+  },
+  "frame_reorder_replay": {
+    "prefix": "frame_reorder_replay",
+    "body": "frame_reorder_replay(${1:events}, ${2:values})",
+    "description": "Frame Reorder \u00b7 Deliver frames on the expected sequence number and signal missing ranges to the decoder."
+  },
+  "Import frame_reorder": {
+    "prefix": "use_frame_reorder",
+    "body": "use vendor::frame_reorder::frame_reorder;",
+    "description": "Import the installed Frame Reorder module"
+  }
+}

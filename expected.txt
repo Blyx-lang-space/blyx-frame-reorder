@@ -1,0 +1,5 @@
+set_expected
+display_frame
+request_missing
+display_frame
+discard_old
