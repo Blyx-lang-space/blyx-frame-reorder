@@ -8,6 +8,9 @@ Audio, images and video · framework · 0.1.2
 
 Framework bird: White-crested laughingthrush.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-frame-reorder](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-frame-reorder.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-frame-reorder)
+
 ## Drive the workflow
 
 Start with `frame_reorder_start()`. For each event call `frame_reorder_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `frame_reorder_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
