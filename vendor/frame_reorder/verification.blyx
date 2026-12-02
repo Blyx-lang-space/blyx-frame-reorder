@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use frame_reorder;
+
+pub fn frame_reorder_verify_install() -> i64 {
+    let mut state = frame_reorder_start();
+    state = frame_reorder_step(state, "first", 3.0);
+    if (frame_reorder_command(state)) != "set_expected" { return 1; }
+    state = frame_reorder_step(state, "frame", 3.0);
+    if (frame_reorder_command(state)) != "display_frame" { return 2; }
+    state = frame_reorder_step(state, "frame", 6.0);
+    if (frame_reorder_command(state)) != "request_missing" { return 3; }
+    state = frame_reorder_step(state, "recovered", 4.0);
+    if (frame_reorder_command(state)) != "display_frame" { return 4; }
+    state = frame_reorder_step(state, "frame", 4.0);
+    if (frame_reorder_command(state)) != "discard_old" { return 5; }
+    if (len(frame_reorder_step([], "bad", 0.0))) != 0 { return 6; }
+    if (frame_reorder_command(frame_reorder_step(frame_reorder_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(frame_reorder_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "first");
+    events = args_push(events, "frame");
+    events = args_push(events, "frame");
+    events = args_push(events, "recovered");
+    events = args_push(events, "frame");
+    if (frame_reorder_command(frame_reorder_replay(events, [3, 3, 6, 4, 4]))) != "discard_old" { return 9; }
+    let branch_0 = frame_reorder_step([0, 0, 0], "first", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && frame_reorder_command(branch_0) == "set_expected") != true { return 10; }
+    let branch_1 = frame_reorder_step([1, 0, 0], "frame", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && frame_reorder_command(branch_1) == "display_frame") != true { return 11; }
+    let branch_2 = frame_reorder_step([1, 1, 0], "frame", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && frame_reorder_command(branch_2) == "discard_old") != true { return 12; }
+    let branch_3 = frame_reorder_step([1, 0, 0], "frame", 1.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && frame_reorder_command(branch_3) == "request_missing") != true { return 13; }
+    let branch_4 = frame_reorder_step([2, 0, 0], "recovered", 0.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && frame_reorder_command(branch_4) == "display_frame") != true { return 14; }
+    let branch_5 = frame_reorder_step([2, 0, 0], "jump", 1.0);
+    if (at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && frame_reorder_command(branch_5) == "seek_keyframe") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn frame_reorder_check_name(code: i64) -> str {
+    if code == 1 { return "first 3.0: set_expected"; }
+    if code == 2 { return "frame 3.0: display_frame"; }
+    if code == 3 { return "frame 6.0: request_missing"; }
+    if code == 4 { return "recovered 4.0: display_frame"; }
+    if code == 5 { return "frame 4.0: discard_old"; }
+    if code == 6 { return "len(frame_reorder_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "frame_reorder_command(frame_reorder_step(frame_reorder_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(frame_reorder_replay(args_new(), [1]))"; }
+    if code == 9 { return "frame_reorder_command(frame_reorder_replay(events, [3, 3, 6, 4, 4]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && frame_reorder_command(branch_0) == \"set_expected\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && frame_reorder_command(branch_1) == \"display_frame\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && frame_reorder_command(branch_2) == \"discard_old\""; }
+    if code == 13 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && frame_reorder_command(branch_3) == \"request_missing\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && frame_reorder_command(branch_4) == \"display_frame\""; }
+    if code == 15 { return "at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && frame_reorder_command(branch_5) == \"seek_keyframe\""; }
+    ""
+}

@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = frame_reorder_verify_install();
+    if failed != 0 {
+        stderr_line("frame_reorder: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(frame_reorder_check_name(failed));
+        process_exit(1);
+    }
+    println!("frame_reorder: installation checks passed");
+}
