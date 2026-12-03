@@ -1,0 +1,13 @@
+use std::cli;
+use frame_reorder;
+use batch;
+
+fn main() {
+    let first = frame_reorder_replay_chunk(frame_reorder_start(), args_push(args_push(args_new(), "first"), "unrecognized"), [3.0, 0]);
+    let checkpoint = frame_reorder_resume(first);
+    let tail = frame_reorder_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "frame"), "frame"), "recovered"), "frame"), [3.0, 6.0, 4.0, 4.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(frame_reorder_command(checkpoint));
+    println!(frame_reorder_command(frame_reorder_resume(tail)));
+}
