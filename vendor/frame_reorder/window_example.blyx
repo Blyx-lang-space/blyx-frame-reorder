@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use frame_reorder;
+
+fn main() {
+    let initial = frame_reorder_cursor();
+    let first = frame_reorder_replay_window(initial, 0, args_push(args_new(), "first"), [3.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "first"), "frame"), "frame"), "recovered"), "frame");
+    let values = [3.0, 3.0, 6.0, 4.0, 4.0];
+    let finished = frame_reorder_replay_window(first, 0, remaining, values);
+    let repeated = frame_reorder_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(frame_reorder_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
